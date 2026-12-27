@@ -86,6 +86,9 @@ fun TaskScreenContent(
                     onClick = {
                         // TODO Q2-1: Trim and validate taskTitle.
                         // If it is not blank, call onAddTask(...) and clear the field.
+                        val Completed = false
+                        Text (if(Completed) "onAddTask" else "clear the field")
+
                     }
                 ) {
                     Text("Add")
@@ -94,18 +97,25 @@ fun TaskScreenContent(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            val task = null
             when {
                 uiState.isLoading -> {
                     // TODO Q5-1: Display a CircularProgressIndicator.
+                        CircularProgressIndicator()
                 }
 
                 uiState.tasks.isEmpty() -> {
                     // TODO Q5-2: Display a helpful message that there are no tasks.
+                    Text(text = "There is a helpful message")
                 }
 
                 else -> {
                     // TODO Q1-1: Display uiState.tasks in a LazyColumn.
                     // Reuse TaskItem for every row.
+                        }
+
+
+                    )
                     // TODO Q2-2: Pass a callback that calls
                     // onTaskCompletionChange(task.id, newCompletionValue).
                 }
